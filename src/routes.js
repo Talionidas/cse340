@@ -41,6 +41,10 @@ import {
     showDashboard,
     showUsersPage
 } from './controllers/users.js';
+import {
+    processAddVolunteer,
+    processRemoveVolunteer
+} from './controllers/volunteers.js';
 
 const router = express.Router();
 
@@ -88,6 +92,10 @@ router.get('/dashboard', requireLogin, showDashboard);
 
 // Admin-only users route
 router.get('/users', requireLogin, requireRole('admin', '/dashboard'), showUsersPage);
+
+// Volunteer routes (W06)
+router.post('/volunteer/:projectId', requireLogin, processAddVolunteer);
+router.post('/remove-volunteer/:projectId', requireLogin, processRemoveVolunteer);
 
 router.get('/test-error', (req, res, next) => {
     next(new Error('Test Server Error'));
